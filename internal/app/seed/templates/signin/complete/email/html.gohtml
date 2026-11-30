@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Successful Login</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f5f5f5; padding: 20px; }
+        .container { background-color: #ffffff; padding: 20px; border-radius: 5px; max-width: 600px; margin: auto; }
+        h2 { color: #333333; }
+        p { color: #555555; }
+        .info { margin: 10px 0; padding: 10px; background-color: #f0f0f0; border-radius: 3px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Successful Login</h2>
+        <p>Hello {{.username}},</p>
+        <p>We noticed a login to your account. Here are the details:</p>
+        <div class="info"><strong>Method:</strong> {{if eq .method "SIGNIN_METHOD_PASSWORD"}}password{{else if eq .method "SIGNIN_METHOD_EMAIL"}}email{{else if eq .method "SIGNIN_METHOD_MFA_AUTHENTICATOR"}}authenticator app{{else if eq .method "SIGNIN_METHOD_MFA_EMAIL"}}email verification{{else if eq .method "SIGNIN_METHOD_MFA_TELEGRAM"}}telegram verification{{else}}unknown{{end}}</div>
+        <div class="info"><strong>Location:</strong> {{.location}}</div>
+        <div class="info"><strong>IP:</strong> {{.ip}}</div>
+        <div class="info"><strong>Device:</strong> {{.device}}</div>
+        <div class="info"><strong>Session started at:</strong> {{.created}}</div>
+        <p>If this was you, no action is required. If you do not recognize this activity, please secure your account immediately.</p>
+        <p>Best regards,<br>Your Microcore Team</p>
+    </div>
+</body>
+</html>
