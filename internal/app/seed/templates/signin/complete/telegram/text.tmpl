@@ -1,0 +1,16 @@
+<b>Successful Login</b>
+
+Hello {{.username}},
+
+We noticed a login to your account. Here are the details:
+
+Method: {{if eq .method "SIGNIN_METHOD_PASSWORD"}}password{{else if eq .method "SIGNIN_METHOD_EMAIL"}}email{{else if eq .method "SIGNIN_METHOD_MFA_AUTHENTICATOR"}}authenticator app{{else if eq .method "SIGNIN_METHOD_MFA_EMAIL"}}email verification{{else if eq .method "SIGNIN_METHOD_MFA_TELEGRAM"}}telegram verification{{else}}unknown{{end}}
+Location: {{.location}}
+IP: {{.ip}}
+Device: {{.device}}
+Session started at: {{.created}}
+
+If this was you, no action is required. If you do not recognize this activity, please secure your account immediately.
+
+<i>Best regards,
+Your Microcore Team</i>
